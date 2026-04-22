@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>César Pinto — Personal Page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cinzel:wght@400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── VARIABLES ──────────────────────────────── */
+    :root {
+      --ink:        #0b0b0f;
+      --parchment:  #f0e6d0;
+      --gold:       #c9a84c;
+      --gold-dim:   #7a5f28;
+      --crimson:    #7a1a2e;
+      --silver:     #b0b8c1;
+      --fog:        rgba(201,168,76,0.07);
+      --shadow:     rgba(0,0,0,0.85);
+    }
+
+    /* ─── RESET ──────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    /* ─── SCROLLBAR ──────────────────────────────── */
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#0b0b0f; }
+    ::-webkit-scrollbar-thumb { background:var(--gold-dim); border-radius:3px; }
+
+    /* ─── BODY ───────────────────────────────────── */
+    body {
+      background: var(--ink);
+      color: var(--parchment);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Victorian texture overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 15% 0%,   rgba(122,26,46,0.22)  0%, transparent 55%),
+        radial-gradient(ellipse at 85% 100%,  rgba(201,168,76,0.10) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%,   rgba(11,11,15,0)      0%, rgba(11,11,15,0.5) 100%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a84c' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ─── LAYOUT ─────────────────────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 32px 80px;
+    }
+
+    /* ─── ORNAMENT DIVIDER ───────────────────────── */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      color: var(--gold-dim);
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      margin: 48px 0 36px;
+    }
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold-dim), transparent);
+    }
+    .ornament svg { flex-shrink: 0; fill: var(--gold); width: 18px; height: 18px; opacity: 0.7; }
+
+    /* ─── HEADER ─────────────────────────────────── */
+    header {
+      position: relative;
+      padding: 64px 0 0;
+      text-align: center;
+    }
+
+    .seal {
+      width: 90px;
+      height: 90px;
+      margin: 0 auto 28px;
+      animation: sealSpin 30s linear infinite;
+    }
+    @keyframes sealSpin { to { transform: rotate(360deg); } }
+
+    .crest-ring {
+      fill: none;
+      stroke: var(--gold);
+      stroke-width: 1;
+      opacity: 0.6;
+    }
+    .crest-inner { fill: var(--crimson); opacity: 0.85; }
+    .crest-symbol { fill: var(--gold); font-size: 28px; }
+
+    .eyepatch-tag {
+      display: inline-block;
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      border: 1px solid var(--gold-dim);
+      padding: 4px 18px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: var(--parchment);
+      line-height: 1.1;
+      text-shadow: 0 0 60px rgba(201,168,76,0.2);
+    }
+    h1 .gold { color: var(--gold); }
+
+    .subtitle {
+      font-family: 'EB Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--silver);
+      opacity: 0.6;
+      margin-top: 10px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ─── CARDS ──────────────────────────────────── */
+    .card {
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      border: 1px solid rgba(201,168,76,0.18);
+      border-top: 3px solid var(--gold-dim);
+      padding: 36px 40px;
+      margin-bottom: 4px;
+      position: relative;
+      transition: border-top-color 0.3s, background 0.3s;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 80px;
+      background: linear-gradient(to bottom, rgba(201,168,76,0.04), transparent);
+      pointer-events: none;
+    }
+    .card:hover {
+      border-top-color: var(--gold);
+      background: linear-gradient(135deg, rgba(201,168,76,0.05), rgba(122,26,46,0.04));
+    }
+
+    .card-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-label::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .card-title {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--parchment);
+      margin-bottom: 16px;
+      line-height: 1.3;
+    }
+
+    .card-content {
+      font-size: 1rem;
+      color: rgba(240,230,208,0.75);
+      font-style: italic;
+    }
+
+    /* ─── HOBBIES LIST ───────────────────────────── */
+    .hobby-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .hobby-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      font-size: 1rem;
+      color: rgba(240,230,208,0.75);
+      font-style: italic;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(201,168,76,0.08);
+    }
+    .hobby-list li:last-child { border-bottom: none; }
+    .hobby-num {
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      color: var(--gold);
+      opacity: 0.6;
+      letter-spacing: 0.1em;
+      min-width: 24px;
+      padding-top: 3px;
+    }
+
+    /* ─── FUN FACT ───────────────────────────────── */
+    .fact-box {
+      background: rgba(122,26,46,0.12);
+      border: 1px solid rgba(122,26,46,0.4);
+      border-left: 3px solid var(--crimson);
+      padding: 22px 28px;
+      margin-top: 14px;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: rgba(240,230,208,0.8);
+      line-height: 1.8;
+    }
+    .fact-box::before {
+      content: '\201C';
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 3rem;
+      color: var(--crimson);
+      line-height: 0;
+      vertical-align: -0.6em;
+      margin-right: 6px;
+      opacity: 0.6;
+    }
+
+    /* ─── CONTRACT SEAL ──────────────────────────── */
+    .contract {
+      text-align: center;
+      margin-top: 64px;
+      padding-top: 40px;
+      border-top: 1px solid rgba(201,168,76,0.12);
+    }
+    .contract-mark {
+      font-family: 'Cinzel Decorative', serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold-dim);
+      opacity: 0.5;
+    }
+    .contract-eye {
+      width: 48px;
+      height: 48px;
+      margin: 14px auto 10px;
+      opacity: 0.35;
+      animation: pulse 4s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100%{opacity:0.25;} 50%{opacity:0.5;} }
+
+    /* ─── CANDLE FLICKER ─────────────────────────── */
+    .candles {
+      display: flex;
+      justify-content: center;
+      gap: 48px;
+      margin: 32px 0 0;
+    }
+    .candle { display: flex; flex-direction: column; align-items: center; gap: 0; }
+    .flame {
+      width: 8px; height: 16px;
+      background: radial-gradient(ellipse at 50% 80%, #ffe066 0%, #ffb300 40%, rgba(255,80,0,0.3) 100%);
+      border-radius: 50% 50% 20% 20%;
+      animation: flicker 2.5s ease-in-out infinite alternate;
+      filter: blur(0.5px);
+      box-shadow: 0 0 8px 2px rgba(255,200,50,0.3);
+    }
+    .candle:nth-child(2) .flame { animation-delay: 0.7s; }
+    .candle:nth-child(3) .flame { animation-delay: 1.4s; }
+    @keyframes flicker {
+      0%   { transform: scaleX(1)    scaleY(1)    translateY(0);  opacity:0.9; }
+      25%  { transform: scaleX(0.9)  scaleY(1.08) translateY(-1px); opacity:1;   }
+      50%  { transform: scaleX(1.08) scaleY(0.95) translateY(1px);  opacity:0.85;}
+      75%  { transform: scaleX(0.95) scaleY(1.05) translateY(-1px); opacity:1;   }
+      100% { transform: scaleX(1.05) scaleY(0.98) translateY(0);  opacity:0.9; }
+    }
+    .wick  { width:2px; height:6px;  background:#333; }
+    .wax   { width:14px; height:60px; background:linear-gradient(to bottom, #e8d8c0, #c8b89a); border-radius:2px 2px 0 0; }
+    .wax-drip {
+      width:14px; height:10px;
+      background:#c8b89a;
+      border-radius:0 0 50% 50%;
+    }
+
+    /* ─── ENTRANCE ANIMATION ─────────────────────── */
+    .page > * { animation: fadeUp 0.7s ease both; }
+    header              { animation-delay: 0.1s; }
+    .card:nth-child(1)  { animation-delay: 0.2s; }
+    .card:nth-child(2)  { animation-delay: 0.3s; }
+    .card:nth-child(3)  { animation-delay: 0.4s; }
+    .card:nth-child(4)  { animation-delay: 0.5s; }
+    .contract           { animation-delay: 0.6s; }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(24px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────── */
+    @media (max-width: 600px) {
+      .page { padding: 0 18px 60px; }
+      .card { padding: 26px 22px; }
+      .candles { gap: 28px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <header>
+    <!-- Rotating seal SVG -->
+    <svg class="seal" viewBox="0 0 90 90" xmlns="http://www.w3.org/2000/svg">
+      <circle class="crest-ring" cx="45" cy="45" r="42" stroke-dasharray="4 6"/>
+      <circle class="crest-ring" cx="45" cy="45" r="36"/>
+      <circle class="crest-inner" cx="45" cy="45" r="28"/>
+      <!-- Pentagram -->
+      <polygon points="45,18 51,36 70,36 55,47 61,65 45,54 29,65 35,47 20,36 39,36"
+               fill="none" stroke="#c9a84c" stroke-width="1" opacity="0.7"/>
+      <text x="45" y="51" text-anchor="middle" class="crest-symbol"
+            font-family="serif" font-size="16" fill="#c9a84c">✦</text>
+    </svg>
+
+    <div class="eyepatch-tag">Personal Dossier · 2026</div>
+    <h1>Cesar Antonio <span class="gold">Pinto May</span></h1>
+    <p class="subtitle">One hell of a data engineer</p>
+
+    <!-- Candles -->
+    <div class="candles">
+      <div class="candle"><div class="flame"></div><div class="wick"></div><div class="wax"></div><div class="wax-drip"></div></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div><div class="wax"></div><div class="wax-drip"></div></div>
+      <div class="candle"><div class="flame"></div><div class="wick"></div><div class="wax"></div><div class="wax-drip"></div></div>
+    </div>
+  </header>
+
+  <div class="ornament">
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+    The Phantomhive Record
+    <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg>
+  </div>
+
+  <!-- CARD 1: Full Name -->
+  <div class="card">
+    <div class="card-label">I · Identity</div>
+    <div class="card-title">Full Name</div>
+    <div class="card-content">
+      Cesar Antonio Pinto May
+    </div>
+  </div>
+
+  <!-- CARD 2: Favorite Food -->
+  <div class="card">
+    <div class="card-label">II · Indulgence</div>
+    <div class="card-title">Favourite Dish</div>
+    <div class="card-content">
+      Lemon Pie — that perfectly balanced tartness and sweetness, with a buttery crust
+      that crumbles just right. A close second? My girlfriend's lips. Both are
+      dangerously addictive and impossible to have just once.
+    </div>
+  </div>
+
+  <!-- CARD 3: Hobbies -->
+  <div class="card">
+    <div class="card-label">III · Pursuits</div>
+    <div class="card-title">Hobbies &amp; Interests</div>
+    <ul class="hobby-list">
+      <li><span class="hobby-num">01</span> Calisthenics — mastering bodyweight movement, turning discipline into strength with no equipment but the will to push further.</li>
+      <li><span class="hobby-num">02</span> Running — clearing the mind one stride at a time, whether through Mérida's streets at dawn or chasing a new personal record.</li>
+      <li><span class="hobby-num">03</span> Snorkeling — diving into the Caribbean's underwater world, where silence and colour replace every worry above the surface.</li>
+    </ul>
+  </div>
+
+  <!-- CARD 4: Fun Fact -->
+  <div class="card">
+    <div class="card-label">IV · Confidential</div>
+    <div class="card-title">A Fun Fact</div>
+    <!-- ✏️ REPLACE with your actual fun fact -->
+    <div class="fact-box">
+      I am a literature enthusiast — I find the same beauty in a perfectly crafted sentence
+      as in a well-structured data pipeline. Both tell a story, both demand precision,
+      and both reveal something true about the world when done right.
+    </div>
+  </div>
+
+  <!-- CONTRACT FOOTER -->
+  <div class="contract">
+    <!-- Eye of Faustus -->
+    <svg class="contract-eye" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="24" cy="24" rx="22" ry="14" fill="none" stroke="#c9a84c" stroke-width="1.2"/>
+      <circle cx="24" cy="24" r="7" fill="#7a1a2e"/>
+      <circle cx="24" cy="24" r="3" fill="#c9a84c"/>
+      <line x1="2" y1="24" x2="9" y2="24" stroke="#c9a84c" stroke-width="0.8"/>
+      <line x1="39" y1="24" x2="46" y2="24" stroke="#c9a84c" stroke-width="0.8"/>
+    </svg>
+    <p class="contract-mark">~ The contract is sealed · UPY Data Centers · E-CED-2 · 2026 ~</p>
+  </div>
+
+</div>
+</body>
+</html>
