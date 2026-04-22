@@ -1,0 +1,11 @@
+# AWS Credentials
+*.csv
+dockercito_salvaje_accessKeys.csv
+
+# Terraform
+*.tfvars
+*.tfvars.json
+infra/.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.backup
